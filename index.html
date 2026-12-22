@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d16">
+  <title>RPS // Predictive Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Predictive Arena home"><span class="brand-mark">✳</span><span>RPS<span class="brand-muted"> / ARENA</span></span></a>
+      <div class="top-actions">
+        <span class="live-pill"><i></i> LOCAL AI ONLINE</span>
+        <button class="icon-btn" id="settingsToggle" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">THE MIND GAME · ROUND <span id="roundNumber">01</span></div>
+      <h1>Outthink the <span>algorithm.</span></h1>
+      <p>Your opponent studies your habits. Every round makes it a little smarter.</p>
+    </section>
+
+    <section class="arena panel">
+      <div class="versus-head">
+        <div class="fighter">
+          <div class="avatar player-avatar">YOU</div>
+          <div><strong>PLAYER</strong><small id="playerStatus">Ready when you are</small></div>
+        </div>
+        <div class="versus">VS</div>
+        <div class="fighter fighter-right">
+          <div><strong>NEURO-9</strong><small id="aiStatus">Move committed · waiting</small></div>
+          <div class="avatar ai-avatar">N<span class="avatar-pulse"></span></div>
+        </div>
+      </div>
+
+      <div class="battlefield" id="battlefield">
+        <div class="battle-side">
+          <span class="side-label">YOUR MOVE</span>
+          <div class="move-display" id="playerReveal"><span>?</span></div>
+          <b id="playerMoveName">Choose your move</b>
+        </div>
+        <div class="battle-center"><div class="energy-line"></div><span id="battleStatus">MAKE YOUR MOVE</span><div class="energy-line"></div></div>
+        <div class="battle-side">
+          <span class="side-label">AI MOVE</span>
+          <div class="move-display ai-display" id="aiReveal"><span>?</span></div>
+          <b id="aiMoveName">Committed</b>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite"></div>
+      </div>
+
+      <div class="result-banner" id="resultBanner" aria-live="polite">The arena is yours. Pick a move.</div>
+      <div class="move-picker" id="movePicker">
+        <button class="move-btn rock" data-move="rock"><span class="move-icon">✊</span><span>ROCK</span><small>Crushes scissors</small></button>
+        <button class="move-btn paper" data-move="paper"><span class="move-icon">✋</span><span>PAPER</span><small>Covers rock</small></button>
+        <button class="move-btn scissors" data-move="scissors"><span class="move-icon">✌️</span><span>SCISSORS</span><small>Cuts paper</small></button>
+      </div>
+      <div class="arena-foot"><span><i class="lock-dot"></i> AI move is locked before your choice</span><span id="roundHint">One move. One outcome.</span></div>
+    </section>
+
+    <section class="score-grid">
+      <article class="score-card"><span class="score-label">YOUR WINS</span><strong id="wins">0</strong><span class="score-foot">You outplayed it</span></article>
+      <article class="score-card"><span class="score-label">AI WINS</span><strong id="losses">0</strong><span class="score-foot">It got the read</span></article>
+      <article class="score-card"><span class="score-label">DRAWS</span><strong id="draws">0</strong><span class="score-foot">Evenly matched</span></article>
+      <article class="score-card highlight-card"><span class="score-label">WIN RATE</span><strong id="winRate">—<em>%</em></strong><span class="score-foot">Your overall record</span></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel stats-panel">
+        <div class="section-heading"><div><div class="eyebrow">PERFORMANCE</div><h2>Player analytics</h2></div><span class="tiny-tag">LIVE DATA</span></div>
+        <div class="stat-list">
+          <div><span>Total rounds</span><b id="totalRounds">0</b></div>
+          <div><span>Loss rate</span><b id="lossRate">—</b></div>
+          <div><span>Draw rate</span><b id="drawRate">—</b></div>
+          <div><span>Most-used move</span><b id="mostUsed">—</b></div>
+          <div><span>AI prediction accuracy</span><b id="accuracy">—</b></div>
+          <div><span>AI win rate</span><b id="aiWinRate">—</b></div>
+        </div>
+        <div class="chart-title">YOUR MOVE DISTRIBUTION</div>
+        <div class="move-bars" id="moveBars"></div>
+      </article>
+
+      <article class="panel intelligence-panel">
+        <div class="section-heading"><div><div class="eyebrow">MACHINE INSIGHT</div><h2>Neuro-9 intelligence</h2></div><span class="ai-status-tag" id="learningMode">COLD START</span></div>
+        <p class="muted-copy">The opponent combines move frequency, recent behaviour and transition patterns. Its current-round read stays hidden until the result is final.</p>
+        <div class="intel-lock" id="intelLock"><span>◈</span><div><b>Analysis encrypted</b><small>Complete a round to reveal the AI's reasoning.</small></div></div>
+        <div class="intel-details hidden" id="intelDetails">
+          <div><span>Predicted player move</span><b id="predictedMove">—</b></div>
+          <div><span>Estimated confidence</span><b id="confidence">—</b></div>
+          <div><span>Counter selected</span><b id="counterMove">—</b></div>
+          <div><span>Learning rounds</span><b id="learningRounds">0</b></div>
+        </div>
+        <button class="text-btn" id="intelToggle" aria-expanded="false">Show AI analysis <span>↗</span></button>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading"><div><div class="eyebrow">THE TAPE</div><h2>Recent rounds</h2></div><span class="tiny-tag" id="historyCount">0 SAVED</span></div>
+      <div class="history-list" id="historyList"><div class="empty-state">No rounds yet. Your first match starts now.</div></div>
+    </section>
+
+    <footer class="footer"><span>RPS / PREDICTIVE ARENA</span><span>ALL LEARNING STAYS ON THIS DEVICE</span></footer>
+  </main>
+
+  <div class="settings-backdrop hidden" id="settingsBackdrop"></div>
+  <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><div class="eyebrow">PREFERENCES</div><h2>Game settings</h2></div><button class="icon-btn" id="settingsClose" aria-label="Close settings">✕</button></div>
+    <label class="setting-row"><span><b>Sound effects</b><small>UI, countdown and result sounds</small></span><input type="checkbox" id="soundSetting" checked><i></i></label>
+    <label class="setting-row"><span><b>Animations</b><small>Enable full match transitions</small></span><input type="checkbox" id="animationSetting" checked><i></i></label>
+    <div class="drawer-divider"></div>
+    <h3>YOUR DATA</h3>
+    <p class="drawer-copy">Stats and learned patterns are stored in this browser using localStorage. Clearing browser data or switching browsers/devices may remove or separate your progress.</p>
+    <button class="outline-btn" id="exportBtn">↓ Export statistics (.json)</button>
+    <label class="outline-btn import-label">↑ Import statistics (.json)<input type="file" id="importFile" accept="application/json"></label>
+    <button class="danger-btn" id="resetBtn">Reset all saved data</button>
+    <p class="save-status" id="saveStatus">Autosave enabled · predictiveRPS_v1</p>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
